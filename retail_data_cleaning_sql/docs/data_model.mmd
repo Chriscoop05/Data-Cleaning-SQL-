@@ -1,0 +1,59 @@
+erDiagram
+    CUSTOMERS_CLEAN ||--o{ ORDERS_CLEAN : places
+    CUSTOMERS_CLEAN ||--o{ SUPPORT_TICKETS_CLEAN : submits
+    ORDERS_CLEAN ||--o{ ORDER_ITEMS_CLEAN : contains
+    PRODUCTS_CLEAN ||--o{ ORDER_ITEMS_CLEAN : appears_in
+    ORDERS_CLEAN ||--o{ PAYMENTS_CLEAN : has
+    ORDERS_CLEAN ||--o{ SHIPMENTS_CLEAN : ships
+    ORDERS_CLEAN ||--o{ RETURNS_CLEAN : receives
+    PRODUCTS_CLEAN ||--o{ RETURNS_CLEAN : returned_product
+    ORDERS_CLEAN o|--o{ SUPPORT_TICKETS_CLEAN : relates_to
+    CUSTOMERS_CLEAN {
+        bigint customer_id PK
+        varchar customer_ref UK
+        varchar email
+        varchar loyalty_tier
+    }
+    PRODUCTS_CLEAN {
+        bigint product_id PK
+        varchar product_ref UK
+        decimal unit_price
+        decimal unit_cost
+    }
+    ORDERS_CLEAN {
+        bigint order_id PK
+        varchar order_ref UK
+        bigint customer_id FK
+        date order_date
+        decimal order_total
+    }
+    ORDER_ITEMS_CLEAN {
+        bigint order_item_id PK
+        bigint order_id FK
+        bigint product_id FK
+        int quantity
+        decimal line_total
+    }
+    PAYMENTS_CLEAN {
+        bigint payment_id PK
+        bigint order_id FK
+        decimal amount
+    }
+    SHIPMENTS_CLEAN {
+        bigint shipment_id PK
+        bigint order_id FK
+        date ship_date
+        date delivery_date
+    }
+    RETURNS_CLEAN {
+        bigint return_id PK
+        bigint order_id FK
+        bigint product_id FK
+        decimal refund_amount
+    }
+    SUPPORT_TICKETS_CLEAN {
+        bigint ticket_id PK
+        bigint customer_id FK
+        bigint order_id FK
+        date created_at
+    }
